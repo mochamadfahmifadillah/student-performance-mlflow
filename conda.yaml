@@ -1,0 +1,14 @@
+
+name: student-performance-env
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - mlflow==3.18.1
+      - scikit-learn
+      - pandas
+      - numpy

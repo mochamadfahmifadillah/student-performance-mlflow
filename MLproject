@@ -1,0 +1,10 @@
+
+name: student_performance_prediction
+
+entry_points:
+  main:
+    parameters:
+      data_path:
+        type: path
+        default: student_performance_preprocessing.csv
+    command: "python modelling.py --data_path {data_path}"
