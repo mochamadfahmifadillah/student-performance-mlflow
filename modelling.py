@@ -1,9 +1,8 @@
-
 import argparse
 import mlflow
-import mlflow.sklearn
 import pandas as pd
 import numpy as np
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
@@ -29,9 +28,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# MLflow Project sudah membuat Run secara otomatis.
-# Jadi tidak perlu memanggil start_run() atau set_experiment().
-
 # Membuat model
 model = RandomForestRegressor(
     n_estimators=100,
@@ -49,24 +45,20 @@ mae = mean_absolute_error(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
 r2 = r2_score(y_test, y_pred)
 
-# Logging parameter
+# Logging parameter MLflow
 mlflow.log_param("n_estimators", 100)
 mlflow.log_param("random_state", 42)
 
-# Logging metrik
+# Logging metrik MLflow
 mlflow.log_metric("MAE", mae)
 mlflow.log_metric("RMSE", rmse)
 mlflow.log_metric("R2", r2)
 
-# Logging model
-mlflow.sklearn.log_model(
-    sk_model=model,
-    name="random_forest_model",
-    serialization_format="pickle"
-)
+# Menyimpan model secara lokal
+joblib.dump(model, "random_forest_model.pkl")
 
 print("MAE:", mae)
 print("RMSE:", rmse)
 print("R2 Score:", r2)
+print("Model berhasil disimpan: random_forest_model.pkl")
 print("Training dan logging MLflow selesai.")
-
